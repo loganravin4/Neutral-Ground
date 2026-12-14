@@ -3,7 +3,13 @@ import { Link } from 'react-router-dom';
 import { Page } from '../components/Layout';
 import { SITE } from '../site';
 
-const { contactEmail: CONTACT_EMAIL, hostingProvider: HOSTING_PROVIDER, effectiveDate: EFFECTIVE_DATE } = SITE;
+const { hostingProvider: HOSTING_PROVIDER, effectiveDate: EFFECTIVE_DATE } = SITE;
+
+function ContactEmail() {
+  // Only dev builds can reach this branch; production builds fail without the variable
+  if (!SITE.contactEmail) return <span className="text-muted">[VITE_CONTACT_EMAIL not set]</span>;
+  return <a href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a>;
+}
 
 function LegalPage({ head, title, children }: { head: string; title: string; children: ReactNode }) {
   return (
@@ -56,7 +62,7 @@ export function Privacy() {
         Depending on where you live (for example under the GDPR or US state privacy laws), you can ask what personal
         data is held about you and ask for it to be deleted. Because the site keeps none beyond the host's logs, most
         requests will be answered by saying so. The legal basis for the server logs is the legitimate interest in
-        running a secure website. Email {CONTACT_EMAIL}; you can also complain to your local data protection authority.
+        running a secure website. Email <ContactEmail />; you can also complain to your local data protection authority.
       </p>
       <h2>Children</h2>
       <p>The site is for a general audience and is not directed at children under 13.</p>
@@ -97,7 +103,7 @@ export function Accessibility() {
       </ul>
       <h2>Feedback</h2>
       <p>
-        If something is hard to use, email {CONTACT_EMAIL} with the page and what happened. This statement was last
+        If something is hard to use, email <ContactEmail /> with the page and what happened. This statement was last
         reviewed {EFFECTIVE_DATE}.
       </p>
     </LegalPage>

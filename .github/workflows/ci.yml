@@ -59,6 +59,9 @@ jobs:
           cache-dependency-path: frontend/package-lock.json
       - run: npm ci
       - run: npm run build
+        env:
+          # Production builds require a contact address; CI only checks that the build works
+          VITE_CONTACT_EMAIL: contact@example.com
 
   compose:
     name: Compose file
