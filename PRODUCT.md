@@ -73,7 +73,8 @@ Recorded by the launch gate on 2026-12-14 (engineering checklist, not legal advi
 - **Email/SMS marketing, reviews, testimonials:** none.
 - **Ads, analytics, pixels, data sale/share:** none. Fonts are self-hosted; the only browser storage is the theme choice in `localStorage`.
 - **Government entity (ADA Title II):** no.
-- **Third-party data licenses:** martj42 international results (CC0); StatsBomb open data (terms ask for source credit and their logo); FBref via soccerdata (Sports Reference data-use terms apply).
+- **Third-party data licenses:** martj42 international results (CC0); StatsBomb open data (User Agreement 9/8/2023: logo required on published analysis, no redistribution of the data, no commercial use of the data or derived analysis); FBref via soccerdata (Sports Reference data-use terms apply).
+- **Non-commercial while StatsBomb data is used:** no ads, sponsorships, or paid tiers.
 
 ## Accessibility & Inclusion
 

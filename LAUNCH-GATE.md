@@ -9,10 +9,13 @@ Rollback: redeploy the previous deployment from the host dashboard (Vercel: Depl
 
 ## Blockers (must fix before launch)
 
-1. **Fill the placeholders** in `frontend/src/pages/Legal.tsx`: `[CONTACT EMAIL]`, `[HOSTING PROVIDER]`, `[EFFECTIVE DATE]`. They show on `/privacy` and `/accessibility`.
-2. **StatsBomb attribution:** their open-data terms ask anyone who publishes analysis based on the data to name StatsBomb as the source (done in the footer) and to use their logo from the StatsBomb media pack. Add the logo where shot and penalty data appear (footer, `/lab/xg`, `/lab/penalties`), and read their `LICENSE.pdf` in the open-data repo for any other conditions.
+1. **Contact email:** set `contactEmail` in `frontend/src/site.ts` (currently `[CONTACT EMAIL]`, shown on `/privacy` and `/accessibility`). Use a dedicated alias rather than a personal inbox.
 
 ## Fixed in this run
+
+- StatsBomb Public Data User Agreement (last updated 9/8/2023) read in full. Its section 1.4 requires the StatsBomb logo on any published analysis: the official logo (from `hudl/open-data/img`, resized to 480 px) now appears with a credit in the footer, on `/lab/xg`, and on `/lab/penalties` (`StatsBombCredit` component).
+- Its section 1.2.1 forbids redistributing their data. `data-pipeline/data/static/penalties/penalty_kicks_v0.csv` (520 rows of StatsBomb-derived kicks) is no longer tracked; the `.gitignore` exception is gone and the builder script regenerates it locally. Tests pass without it. Aggregates and model outputs shown on the site are analysis, which the agreement allows.
+- Site facts moved to `frontend/src/site.ts`: host Vercel, effective date 12/14/2026, contact email pending.
 
 - `npm audit`: high-severity `nanoid`, `picomatch`, `postcss` (build tooling) fixed by `npm audit fix`; high `tar` (via `@tailwindcss/oxide` 4.1.13) fixed by upgrading Tailwind to 4.3.5, which drops `tar`; moderate `minimatch` chain fixed by `typescript-eslint` 8.75.0 (8.76.0, published today, skipped for the release-age cooldown). Now 0 vulnerabilities.
 - Fonts self-hosted with `@fontsource-variable/archivo` and `@fontsource-variable/source-serif-4`; Google Fonts removed, so visitors' IP addresses no longer go to Google.
@@ -27,7 +30,10 @@ Rollback: redeploy the previous deployment from the host dashboard (Vercel: Depl
 
 ## Needs the user (decisions, registrations, rotations, lawyer review)
 
-- Fill the placeholders (blocker 1) and add the StatsBomb logo (blocker 2).
+- Choose the contact email (blocker 1).
+- `penalty_kicks_v0.csv` is still in the public repo's git history (added in #16). Removing it from history means rewriting history and force-pushing, which breaks existing clones and PR references. Decide whether that is worth it; at minimum it is no longer in the current tree.
+- StatsBomb's agreement (1.2.2) forbids commercial use of the data or any analysis derived from it: keep the site non-commercial (no ads, sponsorships, or paid tiers) while it uses StatsBomb data.
+- StatsBomb asks users to register at statsbomb.com/resource-centre (name and email).
 - Have a lawyer review `/privacy`, then remove its "Draft" line.
 - FBref data comes through soccerdata and feeds the model's features. Check Sports Reference's data-use terms for this use and add any attribution they require.
 - Pick the host and deploy (`vercel.json` assumes Vercel; Netlify or Cloudflare Pages need the same rewrite and headers in their own format). After deploying, run `npx @mdn/mdn-http-observatory <host>` (target B+ or better).
@@ -38,7 +44,7 @@ Rollback: redeploy the previous deployment from the host dashboard (Vercel: Depl
 ## Accepted risks (with reason)
 
 - No frontend unit or E2E tests: the site is read-only and static, every route was checked in a real browser for this gate, and build plus lint run in CI. Add Playwright smoke tests before the API switch (FE-19) introduces runtime data.
-- `[verify]` StatsBomb's `LICENSE.pdf` was not read in this run (only the README's terms); see Needs the user.
+- `data-pipeline/data/static/examples/shots_sample.csv` stays tracked: five hand-made example rows with made-up shot IDs for the data-contract doc, not an extract of StatsBomb's data.
 
 ## Not checked (and why)
 

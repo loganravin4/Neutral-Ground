@@ -1,7 +1,7 @@
 # Penalty Label Spec (PEN-02)
 
-Dataset: `data-pipeline/data/static/penalties/penalty_kicks_v0.csv` (tracked,
-~520 rows). Builder: `data-pipeline/scripts/penalties/01_build_penalty_csv.py`.
+Dataset: `data-pipeline/data/static/penalties/penalty_kicks_v0.csv` (local only,
+~520 rows; not committed because StatsBomb's data agreement forbids redistributing their data). Builder: `data-pipeline/scripts/penalties/01_build_penalty_csv.py`.
 Audit: `docs/PENALTY_DATA_AUDIT.md`.
 
 **Grain:** one row per penalty kick, in-game or shootout. A retaken kick
