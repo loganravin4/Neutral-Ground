@@ -131,7 +131,7 @@ Direction is in `PRODUCT.md`. The Premier League mock UI is replaced, not extend
 | FE-17 Simulator | Bracket odds from ML-07. | After ML-07. |
 | FE-18 Remove legacy ✅ Done (PR #13) | Delete EPL mocks, Players/PlayerDetail/Standings pages, unused components. | No dead routes. |
 | FE-19 Switch to the API | Read from the BE-04 endpoints behind `VITE_API_URL`, falling back to the static JSON. Shapes are in `backend/API.md`. | Needs the API hosted (see "Before launch"). |
-| FE-20 Contrast | The draw tint is below 3:1 against the page in both themes. | Every probability segment meets 3:1 or carries an outline. |
+| FE-20 Contrast ✅ Done (launch prep) | The draw tint is below 3:1 against the page in both themes. | Every probability segment meets 3:1 or carries an outline. |
 
 ---
 
@@ -158,7 +158,7 @@ Three lanes run in parallel: **frontend** (FE-10 → FE-16), **ML** (ML-01 → M
 
 ## 7. Next up (as of 2026-11-21)
 
-1. Before launch: `/launch-gate`, FE-20 contrast, then deploy the frontend as a static site.
+1. Launch: fill the placeholders and items under "Needs the user" in `LAUNCH-GATE.md`, then deploy `frontend/` as a static site (`vercel.json` is ready).
 2. Hosting decision for the API, Postgres, and `ml/serve`; then FE-19.
 3. ML-07 simulator → FE-17, ML-08 confidence intervals, ML-09 dedupe (with the next retrain), ML-06 ablation after the martj42 stage-label fix.
 4. BRAND-06 (owner): rename the GitHub repo and local folder.
