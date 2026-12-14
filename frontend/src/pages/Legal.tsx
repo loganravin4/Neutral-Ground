@@ -1,11 +1,9 @@
 import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { Page } from '../components/Layout';
+import { SITE } from '../site';
 
-// Visible placeholders, never invented facts: the owner fills these in before launch
-const CONTACT_EMAIL = '[CONTACT EMAIL]';
-const HOSTING_PROVIDER = '[HOSTING PROVIDER]';
-const EFFECTIVE_DATE = '[EFFECTIVE DATE]';
+const { contactEmail: CONTACT_EMAIL, hostingProvider: HOSTING_PROVIDER, effectiveDate: EFFECTIVE_DATE } = SITE;
 
 function LegalPage({ head, title, children }: { head: string; title: string; children: ReactNode }) {
   return (

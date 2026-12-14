@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { useEffect, useState } from 'react';
 import { NavLink, Outlet, useLocation } from 'react-router-dom';
 import { Monitor, Moon, Sun } from 'lucide-react';
+import { StatsBombCredit } from './StatsBombCredit';
 
 type Theme = 'system' | 'light' | 'dark';
 const NEXT: Record<Theme, Theme> = { system: 'light', light: 'dark', dark: 'system' };
@@ -96,8 +97,11 @@ export function Layout() {
           </p>
           <div className="max-w-[52ch] md:justify-self-end">
             <p>
-              Match data: martj42 international results (CC0) and FBref via soccerdata. Shot and penalty data:
-              StatsBomb open data. Team codes are FIFA-style three-letter codes.
+              Match data: martj42 international results (CC0) and FBref via soccerdata. Team codes are FIFA-style
+              three-letter codes.
+            </p>
+            <p className="mt-2">
+              <StatsBombCredit />
             </p>
             <nav aria-label="Site information" className="mt-4 flex flex-wrap gap-x-5 gap-y-1 font-semibold text-ink">
               <NavLink to="/privacy" className="no-underline hover:underline">

@@ -1,6 +1,7 @@
 import { useCallback, useMemo, useRef, useState } from 'react';
 import raw from '../data/generated/xg-lab.json';
 import { Page } from '../components/Layout';
+import { StatsBombCredit } from '../components/StatsBombCredit';
 
 type BodyPart = 'right_foot' | 'left_foot' | 'head';
 type Situation = 'open_play' | 'set_piece' | 'counter';
@@ -335,7 +336,10 @@ export function XgLab() {
               </tr>
             </tbody>
           </table>
-          <p className="text-sm">{data.label}. Shot data: StatsBomb open data.</p>
+          <p className="text-sm">{data.label}.</p>
+          <p className="text-sm">
+            <StatsBombCredit what="Shot data" />
+          </p>
         </div>
       </section>
     </Page>

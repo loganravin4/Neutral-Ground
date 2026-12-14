@@ -1,6 +1,7 @@
 import { useState, type ReactNode } from 'react';
 import raw from '../data/generated/penalties.json';
 import { Page } from '../components/Layout';
+import { StatsBombCredit } from '../components/StatsBombCredit';
 import { pct } from '../lib/format';
 
 interface Rate {
@@ -296,7 +297,10 @@ export function PenaltyLab() {
           </p>
           <p className="text-sm text-muted">
             {data.label} Rows with fewer than {data.min_display_n} kicks are marked “few kicks”. Dive direction isn’t in
-            the data. Source: StatsBomb open data.
+            the data.
+          </p>
+          <p className="text-sm">
+            <StatsBombCredit what="Penalty data" />
           </p>
         </div>
       </Section>
