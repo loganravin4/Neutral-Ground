@@ -1,10 +1,11 @@
 import type { Match, Outcome } from '../data/wc2026';
 import { pct, strikeWeight } from '../lib/format';
 
+// The tints sit under 3:1 against the paper, so they carry a muted keyline that clears it (WCAG 1.4.11)
 const FILL: Record<Outcome, string> = {
   home: 'bg-spot',
-  draw: 'bg-tint-draw',
-  away: 'bg-tint-away',
+  draw: 'bg-tint-draw border border-muted',
+  away: 'bg-tint-away border border-muted',
 };
 
 interface Props {

@@ -63,8 +63,8 @@
   --color-spot-ink: var(--spot-ink);
   --color-tint-away: var(--tint-away);
   --color-tint-draw: var(--tint-draw);
-  --font-sans: "Archivo", ui-sans-serif, system-ui, sans-serif;
-  --font-serif: "Source Serif 4", ui-serif, Georgia, serif;
+  --font-sans: "Archivo Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Source Serif 4 Variable", ui-serif, Georgia, serif;
 }
 
 html {

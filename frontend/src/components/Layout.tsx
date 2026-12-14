@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { useEffect, useState } from 'react';
 import { NavLink, Outlet, useLocation } from 'react-router-dom';
 import { Monitor, Moon, Sun } from 'lucide-react';
+import { StatsBombCredit } from './StatsBombCredit';
 
 type Theme = 'system' | 'light' | 'dark';
 const NEXT: Record<Theme, Theme> = { system: 'light', light: 'dark', dark: 'system' };
@@ -94,10 +95,26 @@ export function Layout() {
             matches before kickoff and keeps the record, misses included. Not betting advice. Not affiliated with FIFA or
             any confederation.
           </p>
-          <p className="max-w-[52ch] md:justify-self-end">
-            Match data: martj42 international results and FBref via soccerdata. Shot data: StatsBomb open data. Team
-            codes are FIFA-style three-letter codes.
-          </p>
+          <div className="max-w-[52ch] md:justify-self-end">
+            <p>
+              Match data: martj42 international results (CC0) and FBref via soccerdata. Team codes are FIFA-style
+              three-letter codes.
+            </p>
+            <p className="mt-2">
+              <StatsBombCredit />
+            </p>
+            <nav aria-label="Site information" className="mt-4 flex flex-wrap gap-x-5 gap-y-1 font-semibold text-ink">
+              <NavLink to="/privacy" className="no-underline hover:underline">
+                Privacy
+              </NavLink>
+              <NavLink to="/accessibility" className="no-underline hover:underline">
+                Accessibility
+              </NavLink>
+              <NavLink to="/method" className="no-underline hover:underline">
+                Method
+              </NavLink>
+            </nav>
+          </div>
         </div>
       </footer>
     </div>

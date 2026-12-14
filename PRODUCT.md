@@ -58,6 +58,24 @@ Pre-tournament probabilities for all 104 WC 2026 matches, scored against what ha
 3. Probabilities, not picks. Show the three-way split, not just the winner.
 4. The match is the unit. Everything links back to individual matches.
 
+## Architecture
+
+Static, read-only frontend: React SPA built by Vite, data baked in at build time from committed JSON (`frontend/src/data/generated/`). No server code, database, or secrets ship with it. The Spring API, FastAPI inference service, and Postgres (`backend/`, `ml/serve/`) are not deployed yet and are out of scope for the first launch.
+
+## Compliance scope
+
+Recorded by the launch gate on 2026-12-14 (engineering checklist, not legal advice).
+
+- **EU/UK users:** yes, reachable worldwide; no personal data collected beyond host server logs.
+- **Subscriptions, payments, trials:** none.
+- **Accounts, user-generated content, messaging, AI-generated content:** none.
+- **Children:** general audience, not directed at children under 13.
+- **Email/SMS marketing, reviews, testimonials:** none.
+- **Ads, analytics, pixels, data sale/share:** none. Fonts are self-hosted; the only browser storage is the theme choice in `localStorage`.
+- **Government entity (ADA Title II):** no.
+- **Third-party data licenses:** martj42 international results (CC0); StatsBomb open data (User Agreement 9/8/2023: logo required on published analysis, no redistribution of the data, no commercial use of the data or derived analysis); FBref via soccerdata (Sports Reference data-use terms apply).
+- **Non-commercial while StatsBomb data is used:** no ads, sponsorships, or paid tiers.
+
 ## Accessibility & Inclusion
 
 WCAG 2.2 AA. Probability encodings must not rely on color alone (labels and positions carry the meaning). Respect reduced motion.

@@ -185,12 +185,10 @@ function BracketMatch({ m }: { m: Match }) {
     <Link
       to={matchHref(m)}
       className="block border border-rule bg-paper px-3 py-2 text-sm no-underline hover:border-rule-strong"
-      aria-label={`${team(m.home).name} ${m.score.home}–${m.score.away} ${team(m.away).name}${
-        m.shootout ? `, ${team(m.winner!).name} on penalties` : ''
-      }. ${m.correct ? 'Called' : 'Missed'}.`}
     >
       {line(m.home, m.score.home)}
       {line(m.away, m.score.away)}
+      {m.shootout && m.winner && <span className="sr-only">{team(m.winner).name} won on penalties.</span>}
       <span className="mt-2 block">
         <ProbBar match={m} />
       </span>

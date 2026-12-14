@@ -7,6 +7,7 @@ import { MatchPage } from './pages/MatchPage';
 import { Nation, Nations } from './pages/Nations';
 import { Method } from './pages/Method';
 import { NotFound } from './pages/NotFound';
+import { Accessibility, Privacy } from './pages/Legal';
 
 // The labs carry their own data (the xG grid alone is ~76 KB), so they load only when visited
 const XgLab = lazy(() => import('./pages/XgLab').then((m) => ({ default: m.XgLab })));
@@ -39,6 +40,8 @@ export default function App() {
               </Suspense>
             }
           />
+          <Route path="/privacy" element={<Privacy />} />
+          <Route path="/accessibility" element={<Accessibility />} />
           <Route path="*" element={<NotFound />} />
         </Route>
       </Routes>

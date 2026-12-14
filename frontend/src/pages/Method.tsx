@@ -119,7 +119,8 @@ export function Method() {
               rewards putting probability near the right outcome. Lower is better.
             </p>
           </div>
-          <div className="mt-6 w-full max-w-[44rem] overflow-x-auto">
+          {/* Focusable so keyboard users can scroll the table sideways on narrow screens */}
+          <div className="mt-6 w-full max-w-[44rem] overflow-x-auto" tabIndex={0} role="region" aria-label="Backtest results table">
             <table className="w-full min-w-[30rem] border-collapse text-[0.9375rem]">
               <caption className="sr-only">Pooled results over {bt.tournaments} tournaments</caption>
               <thead>
@@ -169,7 +170,7 @@ export function Method() {
 
             <H2 id="results">World Cup 2026, both ways</H2>
           </div>
-          <div className="mt-2 w-full max-w-[44rem] overflow-x-auto">
+          <div className="mt-2 w-full max-w-[44rem] overflow-x-auto" tabIndex={0} role="region" aria-label="World Cup 2026 results table">
             <table className="w-full min-w-[28rem] border-collapse text-[0.9375rem]">
               <caption className="sr-only">Accuracy and log loss on World Cup 2026</caption>
               <thead>
