@@ -4,6 +4,8 @@ International football analytics. A match-outcome model trained on ~30,000 inter
 World Cup 2026 match before a ball was kicked; the site shows that record match by match, misses included, and
 explains how the model works.
 
+**Live:** https://neutralground.loganravinuthala.dev
+
 > Formerly **Premalytics** (a Premier League project). The EPL baseline is archived at `archive/epl-2025`.
 > The repo and folder still carry the old name until they are renamed.
 
